@@ -209,7 +209,7 @@ header::before{background:radial-gradient(420px 300px at var(--x) var(--y),color
 <header class="wrap" id="top">
   <span class="eyebrow"><b></b>OPEN TO ENTRY-LEVEL DS / ML ROLES · HYDERABAD</span>
   <h1>I build ML that <em>survives</em> <s>the notebook</s> production.</h1>
-  <p class="sub"><b>Lalith Vara Prasad Karampudi.</b> Fraud models with cost-tuned thresholds, agents that check their own answers, and a job queue that survives <b>kill -9</b>. My fourteen projects are below as a graph: drag them, hover a tool, <b>click a project to open its live demo</b>.</p>
+  <p class="sub"><b>Lalith Vara Prasad Karampudi.</b> Fraud models with cost-tuned thresholds, agents that check their own answers, and a job queue that survives <b>kill -9</b>. My fifteen projects are below as a graph: drag them, hover a tool, <b>click a project to open its live demo</b>.</p>
   <div class="cta">
     <a class="btn p" href="#graph">Explore the graph ↓</a>
     <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
@@ -220,7 +220,7 @@ header::before{background:radial-gradient(420px 300px at var(--x) var(--y),color
 <main class="wrap">
   <div class="gwrap" id="graph">
     <span class="gtitle">my work as a graph</span>
-    <canvas id="g" aria-label="Interactive graph connecting my fourteen projects to the tools they use. The same content is listed below as case files."></canvas>
+    <canvas id="g" aria-label="Interactive graph connecting my fifteen projects to the tools they use. The same content is listed below as case files."></canvas>
     <div class="gbar">
       <span id="ginfo" aria-live="polite">Hover a node to see its connections. Click a project to open its live demo.</span>
       <span class="legend"><span><i style="background:var(--a)"></i>project</span><span><i style="border:1.5px solid var(--mute)"></i>tool</span></span>
@@ -292,6 +292,10 @@ var P=[
  tech:['scikit-learn','SciPy','pandas','GitHub Actions','pytest'],
  does:['<b>Power and sample size, SRM check, CUPED</b> variance reduction, and <b>mSPRT</b> always-valid p-values so you can peek safely.','<b>T-, X- and doubly-robust uplift learners</b> scored with Qini curves, a <b>calibration test</b> for whether the heterogeneity is real, plus a profit-based targeting layer that picks the share to treat on one half of the data and measures it on the other, with bootstrap intervals.','Run on the randomized Hillstrom email experiment (64k customers): email lifted visits by 6.1 points.','19 tests that check statistical properties (CI coverage, Type I error under peeking), and CI on GitHub Actions.','<b>Live app:</b> <a href="https://experiment-to-decision.streamlit.app" target="_blank" rel="noopener">experiment-to-decision.streamlit.app</a>, a four-tab Streamlit tool (power, CUPED, peeking, targeting) on simulated data.'],
  lim:['<b>On Hillstrom, targeting did not provably beat emailing everyone.</b> Every interval for the difference included zero; the three learners were indistinguishable.','CUPED did almost nothing there (0.4% variance reduction); its 68% on synthetic data came from a covariate I built to be predictive.','The 39% vs 2.7% figure is from 300 simulated no-effect experiments, not real traffic.','The demo here is a re-creation in JavaScript, not the Python library.','Free-tier hosting for the live app: the first visit after idle can take a few seconds to wake.'],repo:'experiment-to-decision'},
+{id:'retail',short:'Retail Analysis',title:'Retail Revenue and Retention Analysis',tag:'SQL analysis of a UK online retailer: who the money comes from and who comes back.',met:'63%',metl:'of revenue from the top 10% of customers',demo:'retail',kind:'live',
+ tech:['SQL','SQLite','pandas','Streamlit','pytest','GitHub Actions'],
+ does:['SQL over 1.03M cleaned transaction lines (Dec 2009 to Dec 2011): net revenue, customer concentration, monthly retention cohorts, RFM segments and 90-day reorders.','<b>Findings:</b> Jan to Nov 2011 revenue grew only 2.2%, Sep to Nov made 37.5% of the year, and 40.9% of new customers reordered within 90 days.','<b>A/B test design:</b> a second-order incentive would need to lift reorders by about 8 to 10 points to be testable in under a year at this customer volume.','7 tests (the cohort SQL is checked against an independent pandas calculation) and CI; a one-page summary with recommendations.'],
+ lim:['13.5% of net revenue has no customer ID and is left out of the customer analyses.','No cost or margin data, so nothing here is a profit estimate, and no recommendation has been tested.','Segment thresholds are my own judgement, and the December 2009 cohort includes existing customers.','Free-tier hosting: the first visit after idle can take up to a minute to wake.'],repo:'retail-retention-analysis'},
 {id:'graphrag',short:'GraphRAG',title:'Second Brain GraphRAG',tag:'Local knowledge graph vs plain RAG, benchmarked honestly.',met:'0.75 = 0.75',metl:'GraphRAG vs plain RAG',demo:'graphrag',kind:'sim',
  tech:['Ollama','ChromaDB','NetworkX','FastAPI','GitHub Actions','pytest'],
  does:['Fully local: Ollama, ChromaDB, NetworkX, FastAPI.','GraphRAG won multi-hop (0.71 vs 0.57) and lost single-hop (0.8 vs 1.0).','7 offline tests and CI.'],
@@ -416,7 +420,7 @@ new MutationObserver(function(){draw()}).observe(root,{attributes:true,attribute
 matchMedia('(prefers-color-scheme:light)').addEventListener('change',function(){draw()});
 init();
 
-var DEMOS={fraud:demoFraud,queue:demoQueue,agent:demoAgent,graphrag:demoGraphrag,ast:demoAst,telco:demoTelco,bleu:demoBleu,gan:demoGan,'nb-movie':demoNb,'nb-credit':demoNb,xo:demoXo,peek:demoPeek,cipher:demoCipher,fork:demoFork};
+var DEMOS={fraud:demoFraud,queue:demoQueue,agent:demoAgent,graphrag:demoGraphrag,ast:demoAst,telco:demoTelco,bleu:demoBleu,gan:demoGan,'nb-movie':demoNb,'nb-credit':demoNb,xo:demoXo,peek:demoPeek,retail:demoRetail,cipher:demoCipher,fork:demoFork};
 
 /* ---------- demo: peeking vs mSPRT ---------- */
 function demoPeek(el){
@@ -461,6 +465,14 @@ function demoPeek(el){
     q('.n3').textContent=runs+' runs: naive fooled '+fn+', mSPRT '+fs;
   }
   q('.run').onclick=draw;draw();return function(){};
+}
+
+/* ---------- demo: retail dashboard (real hosted app) ---------- */
+function demoRetail(el){
+  el.innerHTML=shell('<b>LIVE</b> · real deployed dashboard','Streamlit on Streamlit Community Cloud',
+    '<div class="frame"><div class="wake">Waking the free-tier server… this can take up to a minute on the first visit.</div><iframe title="Retail revenue and retention dashboard" src="https://retail-retention-analysis-6fulu3znrx3bfhvbv6gazw.streamlit.app/?embed=true" loading="lazy"></iframe></div><div class="cta" style="margin-top:12px"><a class="btn" href="https://retail-retention-analysis-6fulu3znrx3bfhvbv6gazw.streamlit.app" target="_blank" rel="noopener">Open full screen ↗</a></div>',
+    'This is the real dashboard over aggregated results, not a simulation. Data: UCI Online Retail II (CC BY 4.0). If the frame stays blank, your browser may block embeds: use “Open full screen”.');
+  return function(){};
 }
 /* ---------- drawer + routing ---------- */
 var dr=$('drawer'),scrim=$('scrim'),lastFocus=null,cleanup=null,curId=null;
