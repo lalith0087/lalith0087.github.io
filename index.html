@@ -209,7 +209,7 @@ header::before{background:radial-gradient(420px 300px at var(--x) var(--y),color
 <header class="wrap" id="top">
   <span class="eyebrow"><b></b>OPEN TO ENTRY-LEVEL DS / ML ROLES · HYDERABAD</span>
   <h1>I build ML that <em>survives</em> <s>the notebook</s> production.</h1>
-  <p class="sub"><b>Lalith Vara Prasad Karampudi.</b> Fraud models with cost-tuned thresholds, agents that check their own answers, and a job queue that survives <b>kill -9</b>. My fifteen projects are below as a graph: drag them, hover a tool, <b>click a project to open its live demo</b>.</p>
+  <p class="sub"><b>Lalith Vara Prasad Karampudi.</b> Fraud models with cost-tuned thresholds, agents that check their own answers, and a job queue that survives <b>kill -9</b>. My sixteen projects are below as a graph: drag them, hover a tool, <b>click a project to open its live demo</b>.</p>
   <div class="cta">
     <a class="btn p" href="#graph">Explore the graph ↓</a>
     <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
@@ -220,7 +220,7 @@ header::before{background:radial-gradient(420px 300px at var(--x) var(--y),color
 <main class="wrap">
   <div class="gwrap" id="graph">
     <span class="gtitle">my work as a graph</span>
-    <canvas id="g" aria-label="Interactive graph connecting my fifteen projects to the tools they use. The same content is listed below as case files."></canvas>
+    <canvas id="g" aria-label="Interactive graph connecting my sixteen projects to the tools they use. The same content is listed below as case files."></canvas>
     <div class="gbar">
       <span id="ginfo" aria-live="polite">Hover a node to see its connections. Click a project to open its live demo.</span>
       <span class="legend"><span><i style="background:var(--a)"></i>project</span><span><i style="border:1.5px solid var(--mute)"></i>tool</span></span>
@@ -296,6 +296,10 @@ var P=[
  tech:['SQL','SQLite','pandas','Streamlit','pytest','GitHub Actions'],
  does:['SQL over 1.03M cleaned transaction lines (Dec 2009 to Dec 2011): net revenue, customer concentration, monthly retention cohorts, RFM segments and 90-day reorders.','<b>Findings:</b> Jan to Nov 2011 revenue grew only 2.2%, Sep to Nov made 37.5% of the year, and 40.9% of new customers reordered within 90 days.','<b>A/B test design:</b> a second-order incentive would need to lift reorders by about 8 to 10 points to be testable in under a year at this customer volume.','7 tests (the cohort SQL is checked against an independent pandas calculation) and CI; a one-page summary with recommendations.'],
  lim:['13.5% of net revenue has no customer ID and is left out of the customer analyses.','No cost or margin data, so nothing here is a profit estimate, and no recommendation has been tested.','Segment thresholds are my own judgement, and the December 2009 cohort includes existing customers.','Free-tier hosting: the first visit after idle can take up to a minute to wake.'],repo:'retail-retention-analysis'},
+{id:'forecast',short:'Ridership Forecast',title:'Station Ridership Forecasting',tag:'28-day forecasts for Chicago train stations, backtested against simple baselines.',met:'9.7% vs 14.6%',metl:'error (WAPE), model vs best baseline',demo:'forecast',kind:'live',
+ tech:['LightGBM','pandas','Streamlit','Altair','pytest'],
+ does:['One global <b>LightGBM</b> model forecasts daily entries for each open CTA ‘L’ station 28 days ahead, with an 80% range.','<b>Rolling backtest</b> over 13 windows (Oct 2025 to Sep 2026), each using only earlier data. The model had the lowest error in all 13.','Compared with the average of the last four same weekdays (14.6%) and the same day last week (17.1%).','Tests include a check that future data cannot change a forecast.'],
+ lim:['The 80% range contained the actual value only 76% of the time, so it is too narrow.','The baselines know nothing about holidays and the model does, which is part of its lead.','Model settings were not tuned, and there are no weather or event inputs.','Forecasts are a saved snapshot: the data ends on 30 September 2026.','Free-tier hosting: the first visit after idle can take up to a minute to wake.'],repo:'cta-ridership-forecasting'},
 {id:'graphrag',short:'GraphRAG',title:'Second Brain GraphRAG',tag:'Local knowledge graph vs plain RAG, benchmarked honestly.',met:'0.75 = 0.75',metl:'GraphRAG vs plain RAG',demo:'graphrag',kind:'sim',
  tech:['Ollama','ChromaDB','NetworkX','FastAPI','GitHub Actions','pytest'],
  does:['Fully local: Ollama, ChromaDB, NetworkX, FastAPI.','GraphRAG won multi-hop (0.71 vs 0.57) and lost single-hop (0.8 vs 1.0).','7 offline tests and CI.'],
@@ -420,7 +424,7 @@ new MutationObserver(function(){draw()}).observe(root,{attributes:true,attribute
 matchMedia('(prefers-color-scheme:light)').addEventListener('change',function(){draw()});
 init();
 
-var DEMOS={fraud:demoFraud,queue:demoQueue,agent:demoAgent,graphrag:demoGraphrag,ast:demoAst,telco:demoTelco,bleu:demoBleu,gan:demoGan,'nb-movie':demoNb,'nb-credit':demoNb,xo:demoXo,peek:demoPeek,retail:demoRetail,cipher:demoCipher,fork:demoFork};
+var DEMOS={fraud:demoFraud,queue:demoQueue,agent:demoAgent,graphrag:demoGraphrag,ast:demoAst,telco:demoTelco,bleu:demoBleu,gan:demoGan,'nb-movie':demoNb,'nb-credit':demoNb,xo:demoXo,peek:demoPeek,retail:demoRetail,forecast:demoForecast,cipher:demoCipher,fork:demoFork};
 
 /* ---------- demo: peeking vs mSPRT ---------- */
 function demoPeek(el){
@@ -472,6 +476,13 @@ function demoRetail(el){
   el.innerHTML=shell('<b>LIVE</b> · real deployed dashboard','Streamlit on Streamlit Community Cloud',
     '<div class="frame"><div class="wake">Waking the free-tier server… this can take up to a minute on the first visit.</div><iframe title="Retail revenue and retention dashboard" src="https://retail-retention-analysis-6fulu3znrx3bfhvbv6gazw.streamlit.app/?embed=true" loading="lazy"></iframe></div><div class="cta" style="margin-top:12px"><a class="btn" href="https://retail-retention-analysis-6fulu3znrx3bfhvbv6gazw.streamlit.app" target="_blank" rel="noopener">Open full screen ↗</a></div>',
     'This is the real dashboard over aggregated results, not a simulation. Data: UCI Online Retail II (CC BY 4.0). If the frame stays blank, your browser may block embeds: use “Open full screen”.');
+  return function(){};
+}
+/* ---------- demo: ridership forecast (real hosted app) ---------- */
+function demoForecast(el){
+  el.innerHTML=shell('<b>LIVE</b> · real deployed app','Streamlit on Streamlit Community Cloud',
+    '<div class="frame"><div class="wake">Waking the free-tier server… this can take up to a minute on the first visit.</div><iframe title="Station ridership forecast" src="https://cta-ridership-forecasting.streamlit.app/?embed=true" loading="lazy"></iframe></div><div class="cta" style="margin-top:12px"><a class="btn" href="https://cta-ridership-forecasting.streamlit.app" target="_blank" rel="noopener">Open full screen ↗</a></div>',
+    'This is the real app showing saved forecasts and backtest results. Data: City of Chicago data portal. If the frame stays blank, your browser may block embeds: use “Open full screen”.');
   return function(){};
 }
 /* ---------- drawer + routing ---------- */
