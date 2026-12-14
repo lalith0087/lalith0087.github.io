@@ -192,7 +192,8 @@ header::before{background:radial-gradient(420px 300px at var(--x) var(--y),color
 .xo~.nw{display:block;margin:10px auto 0}
 .tbl .read{margin-top:12px}
 @media (max-width:640px){.two{grid-template-columns:1fr}.st{grid-template-columns:22px 1fr}.st span{grid-column:2}}
-@media (max-width:700px){.navr a{display:none}.kbtn kbd{display:none}#g{height:1040px}.sim{grid-template-columns:1fr}header{padding-top:44px}}
+.monly{display:none}
+@media (max-width:700px){.navr a{display:none}.kbtn kbd{display:none}#graph,.gonly,.navr a[data-s="graph"]{display:none}.monly{display:inline}.sim{grid-template-columns:1fr}header{padding-top:44px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -200,7 +201,7 @@ header::before{background:radial-gradient(420px 300px at var(--x) var(--y),color
 <nav><div class="wrap">
   <a class="brand" href="#top">Lalith Karampudi</a>
   <div class="navr">
-    <a href="#graph" data-s="graph">Graph</a><a href="#work" data-s="work">Case files</a><a href="#toolkit" data-s="toolkit">Toolkit</a><a href="#contact" data-s="contact">Contact</a>
+    <a href="#graph" data-s="graph">Graph</a><a href="#about" data-s="about">About</a><a href="#work" data-s="work">Case files</a><a href="#toolkit" data-s="toolkit">Toolkit</a><a href="#contact" data-s="contact">Contact</a>
     <button class="kbtn" id="open-pal" aria-label="Open command palette"><span>Search</span><kbd>⌘K</kbd></button>
     <button class="ibtn" id="theme" aria-label="Toggle theme">◐</button>
   </div>
@@ -209,11 +210,11 @@ header::before{background:radial-gradient(420px 300px at var(--x) var(--y),color
 <header class="wrap" id="top">
   <span class="eyebrow"><b></b>OPEN TO ENTRY-LEVEL DS / ML ROLES · HYDERABAD</span>
   <h1>I build ML that <em>survives</em> <s>the notebook</s> production.</h1>
-  <p class="sub"><b>Lalith Vara Prasad Karampudi.</b> Fraud models with cost-tuned thresholds, agents that check their own answers, and a job queue that survives <b>kill -9</b>. My sixteen projects are below as a graph: drag them, hover a tool, <b>click a project to open its live demo</b>.</p>
+  <p class="sub"><b>Lalith Vara Prasad Karampudi.</b> Fraud models with cost-tuned thresholds, agents that check their own answers, and a job queue that survives <b>kill -9</b>. <span class="gonly">My sixteen projects are below as a graph: drag them, hover a tool, <b>click a project to open its case file</b>.</span><span class="monly">My sixteen projects are below: <b>tap one to open its case file</b>.</span></p>
   <div class="cta">
-    <a class="btn p" href="#graph">Explore the graph ↓</a>
+    <a class="btn p gonly" href="#graph">Explore the graph ↓</a><a class="btn p monly" href="#work">See the projects ↓</a>
     <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
-    <a class="btn" href="portfolio/">Project gallery</a><a class="btn" href="https://github.com/lalith0087" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="btn" href="https://github.com/lalith0087" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </header>
 
@@ -222,10 +223,15 @@ header::before{background:radial-gradient(420px 300px at var(--x) var(--y),color
     <span class="gtitle">my work as a graph</span>
     <canvas id="g" aria-label="Interactive graph connecting my sixteen projects to the tools they use. The same content is listed below as case files."></canvas>
     <div class="gbar">
-      <span id="ginfo" aria-live="polite">Hover a node to see its connections. Click a project to open its live demo.</span>
+      <span id="ginfo" aria-live="polite">Hover a node to see its connections. Click a project to open its case file.</span>
       <span class="legend"><span><i style="background:var(--a)"></i>project</span><span><i style="border:1.5px solid var(--mute)"></i>tool</span></span>
     </div>
   </div>
+
+  <section id="about">
+    <h2>About <em>me</em></h2>
+    <p class="lead">I'm a Computer Science (Data Science) B.Tech graduate (2025) from Vignan Institute of Technology and Science, Hyderabad. I led the team behind “Image Captioning using CNN and LSTM”, a paper presented at ICACTEA-2025. I'm looking for an entry-level ML or AI engineering role, or data science, where the work doesn't stop at the notebook.</p>
+  </section>
 
   <section id="work">
     <h2>Case files, <em>with the caveats attached</em></h2>
@@ -249,7 +255,7 @@ header::before{background:radial-gradient(420px 300px at var(--x) var(--y),color
     <p class="lead">Open to entry-level data science, ML and AI engineering roles. I would be glad to hear from you.</p>
     <div class="big"><a href="mailto:prasadlalith8@gmail.com">prasadlalith8@gmail.com</a></div>
     <p class="phone"><span>Phone</span> <a href="tel:+917981460943">+91 79814 60943</a></p>
-    <div class="cta"><a class="btn p" href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a><a class="btn" href="https://github.com/lalith0087" target="_blank" rel="noopener">github.com/lalith0087 ↗</a><a class="btn" href="portfolio/">Project gallery</a><a class="btn" href="https://www.linkedin.com/in/lalith-vara-prasad-karampudi-b40507250/" target="_blank" rel="noopener">LinkedIn ↗</a><button class="btn" id="copy">Copy email</button></div>
+    <div class="cta"><a class="btn p" href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a><a class="btn" href="https://github.com/lalith0087" target="_blank" rel="noopener">github.com/lalith0087 ↗</a><a class="btn" href="https://www.linkedin.com/in/lalith-vara-prasad-karampudi-b40507250/" target="_blank" rel="noopener">LinkedIn ↗</a><button class="btn" id="copy">Copy email</button></div>
   </section>
 </main>
 <footer><div class="wrap">© 2026 Lalith Vara Prasad Karampudi · hand-written HTML, canvas and a little physics. Press <kbd>⌘K</kbd> or <kbd>/</kbd> to search.</div></footer>
@@ -276,11 +282,11 @@ var $=function(i){return document.getElementById(i)},root=document.documentEleme
 
 /* ---------- data ---------- */
 var P=[
-{id:'fraud',short:'Fraud MLOps',title:'Fraud Detection MLOps',tag:'Real credit-card data, taken from model to monitored service.',met:'0.735',metl:'PR-AUC',big:1,demo:'fraud',kind:'sim',
+{id:'fraud',short:'Fraud MLOps',title:'Fraud Detection MLOps',tag:'Real credit-card data, taken from model to monitored service.',met:'0.735',metl:'PR-AUC',big:1,demo:'fraud',kind:'sim',lab:'REAL MODEL · ILLUSTRATIVE DEMO',
  tech:['scikit-learn','MLflow','FastAPI','Docker','GitHub Actions','pytest'],
  does:['<b>ULB dataset:</b> 284,807 transactions, 0.17% fraud. ROC-AUC 0.962.','Class-weighted gradient boosting with <b>cost-based threshold tuning</b>.','MLflow tracking and a gated model registry.','FastAPI + Docker serving, PSI drift monitoring, CI with 6 tests.'],
  lim:['One public dataset; never run on live production traffic.'],repo:'fraud-detection-mlops'},
-{id:'agent',short:'Guarded Agent',title:'RAG Agent with Guardrails',tag:'A tool-calling agent that checks its answers before shipping them.',met:'0',metl:'wrong answers shipped (judge on)',demo:'agent',kind:'sim',
+{id:'agent',short:'Guarded Agent',title:'RAG Agent with Guardrails',tag:'A tool-calling agent that checks its answers before shipping them.',met:'5/11',metl:'correct with judge on, 0 wrong shipped (6/11 judge off)',demo:'agent',kind:'sim',
  tech:['Ollama','ChromaDB','FastAPI','Docker','pytest'],
  does:['Framework-free agent loop with <b>input screening, tool schemas, step budgets, indirect-injection filtering, a grounding check</b> and an optional LLM entailment judge.','FastAPI service and a chat UI that shows the full step trace.','31 offline tests; CI builds the Docker image and checks /health.'],
  lim:['11 questions on a 1B local model: 6/11 correct, 5/11 with the judge on. Coverage traded for safety.','No LangChain, CrewAI or MCP.'],repo:'rag-agent-guardrails'},
@@ -344,7 +350,7 @@ var P=[
 var byId={};P.forEach(function(p,i){p.n=i+1;byId[p.id]=p});
 
 /* ---------- case file cards ---------- */
-$('files').innerHTML=P.map(function(p){return '<button class="file rv'+(p.big?' big':'')+'" data-id="'+p.id+'"><span class="no">'+String(p.n).padStart(2,'0')+' / '+(p.kind==='fork'?'FORK · CREDITED':p.kind==='live'?'LIVE · REAL':p.kind==='tool'?'TRY IT':p.kind==='walk'?'WALKTHROUGH':'SIMULATION')+'</span><h3>'+p.title+'</h3><p>'+p.tag+'</p><div class="met"><b>'+p.met+'</b><span>'+p.metl+'</span></div><div class="chips">'+p.tech.slice(0,4).map(function(t){return '<span>'+t+'</span>'}).join('')+'</div></button>'}).join('');
+$('files').innerHTML=P.map(function(p){return '<button class="file rv'+(p.big?' big':'')+'" data-id="'+p.id+'"><span class="no">'+String(p.n).padStart(2,'0')+' / '+(p.lab?p.lab:p.kind==='fork'?'FORK · CREDITED':p.kind==='live'?'LIVE · REAL':p.kind==='tool'?'TRY IT':p.kind==='walk'?'WALKTHROUGH':'SIMULATION')+'</span><h3>'+p.title+'</h3><p>'+p.tag+'</p><div class="met"><b>'+p.met+'</b><span>'+p.metl+'</span></div><div class="chips">'+p.tech.slice(0,4).map(function(t){return '<span>'+t+'</span>'}).join('')+'</div></button>'}).join('');
 document.addEventListener('pointermove',function(e){var f=e.target.closest&&e.target.closest('.file');if(f){var r=f.getBoundingClientRect();f.style.setProperty('--x',(e.clientX-r.left)+'px');f.style.setProperty('--y',(e.clientY-r.top)+'px')}if(!rm){root.style.setProperty('--x',e.clientX+'px');root.style.setProperty('--y',(e.clientY+scrollY)+'px')}});
 $('files').addEventListener('click',function(e){var b=e.target.closest('.file');if(b)openP(b.dataset.id)});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
@@ -360,7 +366,7 @@ $('copy').onclick=copyEmail;
 
 /* scroll spy */
 var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)document.querySelectorAll('.navr a').forEach(function(a){a.classList.toggle('on',a.dataset.s===e.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
-['graph','work','toolkit','contact'].forEach(function(i){spy.observe($(i))});
+['graph','about','work','toolkit','contact'].forEach(function(i){spy.observe($(i))});
 
 /* ---------- graph ---------- */
 var cv=$('g'),ctx=cv.getContext('2d'),W=0,H=0,dpr=1,nodes=[],edges=[],adj={},hover=null,sel=null,drag=null,alpha=1,visible=true,moved=0;
@@ -402,7 +408,7 @@ function draw(){
   ctx.globalAlpha=1;
 }
 function info(){var f=hover||sel,el=$('ginfo');
-  if(!f){el.textContent='Hover a node to see its connections. Click a project to open its case file.';return}
+  if(!f){el.textContent='Hover a node to see its connections. Click a project to open its case file.';document.querySelectorAll('.file.dim').forEach(function(b){b.classList.remove('dim')});return}
   if(f.type==='p')el.textContent=f.p.title+' — '+f.p.tag;
   else{var ps=adj[f.id].map(function(i){return nb[i].p.short});el.textContent=f.label+' is used in '+ps.length+' project'+(ps.length>1?'s':'')+': '+ps.join(', ')+(sel===f?' (click again to clear)':'')}
   document.querySelectorAll('.file').forEach(function(b){var p=byId[b.dataset.id];b.classList.toggle('dim',!!f&&!(f.type==='t'?adj[f.id].indexOf(p.id)>-1:f.id===p.id))})
@@ -414,11 +420,12 @@ cv.addEventListener('pointerdown',function(e){var p=pos(e),n=pick(p[0],p[1]);mov
 cv.addEventListener('pointerup',function(e){var n=cv._down;drag=null;if(n&&moved<4){clickNode(n)}cv._down=null;if(rm)draw()});
 cv.addEventListener('pointerleave',function(){if(!drag){hover=null;info();if(rm)draw()}});
 function clickNode(n){if(n.type==='p'){openP(n.id)}else{sel=sel===n?null:n;info();draw()}}
-function selectTech(name){var n=nb['t:'+name];if(n){sel=n;info();$('graph').scrollIntoView({behavior:rm?'auto':'smooth',block:'center'});draw()}}
+function selectTech(name){var n=nb['t:'+name];if(n){var small=!$('graph').offsetParent;sel=small&&sel===n?null:n;info();$(small?'work':'graph').scrollIntoView({behavior:rm?'auto':'smooth',block:small?'start':'center'});draw()}}
 var gio=new IntersectionObserver(function(es){visible=es[0].isIntersecting});gio.observe(cv);
 function loop(){if(visible&&!rm){step();draw()}requestAnimationFrame(loop)}
-function init(){size();seed();for(var i=0;i<350;i++)step();alpha=.05;draw();if(!rm)requestAnimationFrame(loop)}
-var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){size();draw()},120)});
+function layout(){seed();for(var i=0;i<350;i++)step();alpha=.05}
+function init(){size();if(W){layout();draw()}if(!rm)requestAnimationFrame(loop)}
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var was=W;size();if(!was&&W)layout();draw()},120)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 new MutationObserver(function(){draw()}).observe(root,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme:light)').addEventListener('change',function(){draw()});
@@ -428,7 +435,7 @@ var DEMOS={fraud:demoFraud,queue:demoQueue,agent:demoAgent,graphrag:demoGraphrag
 
 /* ---------- demo: peeking vs mSPRT ---------- */
 function demoPeek(el){
-  el.innerHTML=shell('<b>LIVE</b> · why peeking breaks a t-test','simulated A/A tests in your browser, no real effect',
+  el.innerHTML=shell('<b>SIMULATION</b> · why peeking breaks a t-test','simulated A/A tests in your browser, no real effect',
    '<svg viewBox="0 0 560 230" class="pk" role="img" aria-label="Running p-values of a naive test and mSPRT on an experiment with no true effect"></svg>'+
    '<div class="read"><div><b class="n1">-</b>naive test</div><div><b class="n2">-</b>mSPRT</div><div><b class="n3">0 runs</b>your tally</div></div>'+
    '<button class="btn run" style="margin-top:12px">Run a new A/A test</button>',
@@ -518,7 +525,7 @@ function buildItems(){
   items=P.map(function(p){return {k:'case file',l:p.title,run:function(){openP(p.id)}}});
   Object.keys(tset).sort().forEach(function(t){items.push({k:'tool',l:'Highlight '+t+' in graph',run:function(){selectTech(t)}})});
   items.push({k:'action',l:'Open résumé',run:function(){open('resume.pdf','_blank')}},{k:'action',l:'Open GitHub',run:function(){open('https://github.com/lalith0087','_blank','noopener')}},{k:'action',l:'Copy email address',run:copyEmail},{k:'action',l:'Toggle light / dark',run:toggleTheme},
-    {k:'jump',l:'Go to graph',run:go('graph')},{k:'jump',l:'Go to case files',run:go('work')},{k:'jump',l:'Go to toolkit',run:go('toolkit')},{k:'jump',l:'Go to contact',run:go('contact')});
+    {k:'jump',l:'Go to graph',run:go('graph')},{k:'jump',l:'Go to about',run:go('about')},{k:'jump',l:'Go to case files',run:go('work')},{k:'jump',l:'Go to toolkit',run:go('toolkit')},{k:'jump',l:'Go to contact',run:go('contact')});
 }
 buildItems();
 function filt(){var q=pin.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -555,7 +562,7 @@ function fraudData(){if(FD)return FD;
   return FD={nL:L.length,nF:F.length,hl:hl,hf:hf,NB:NB,cL:cL,cF:cF,mL:Math.max.apply(null,hl),mF:Math.max.apply(null,hf)}}
 function demoFraud(el){
   var D=fraudData();
-  el.innerHTML='<div class="demo"><div class="cap"><span><b>LIVE</b> · the threshold is a business decision</span><span>synthetic scores · '+D.nL.toLocaleString()+' legit · '+D.nF+' fraud (0.17%)</span></div><svg viewBox="0 0 600 230" role="img" aria-label="Histogram of model scores with a movable alert threshold"></svg><div class="ctl"><div><label>alert threshold <b class="tv"></b></label><input type="range" class="thr" min="1" max="99" value="50"></div><div><label>a missed fraud costs <b class="rv2"></b></label><input type="range" class="ratio" min="1" max="100" value="10"></div></div><div class="read"><div><b class="rc"></b>fraud caught</div><div><b class="rf"></b>false alarms</div><div><b class="rk"></b>your cost</div><div class="best"><b class="rb"></b>cheapest · at <span class="rt"></span></div></div><button class="mini snap">Snap to the cheapest threshold</button><p class="note">These scores are synthetic and only shaped like an imbalanced classifier; they are not my real model\'s output. The point: the default 0.5 is rarely the cheapest cut-off, and the best one moves with the cost ratio. In the real project I tune this on cost, not accuracy.</p></div>';
+  el.innerHTML='<div class="demo"><div class="cap"><span><b>ILLUSTRATIVE</b> · real model, synthetic scores</span><span>synthetic scores · '+D.nL.toLocaleString()+' legit · '+D.nF+' fraud (0.17%)</span></div><svg viewBox="0 0 600 230" role="img" aria-label="Histogram of model scores with a movable alert threshold"></svg><div class="ctl"><div><label>alert threshold <b class="tv"></b></label><input type="range" class="thr" min="1" max="99" value="50"></div><div><label>a missed fraud costs <b class="rv2"></b></label><input type="range" class="ratio" min="1" max="100" value="10"></div></div><div class="read"><div><b class="rc"></b>fraud caught</div><div><b class="rf"></b>false alarms</div><div><b class="rk"></b>your cost</div><div class="best"><b class="rb"></b>cheapest · at <span class="rt"></span></div></div><button class="mini snap">Snap to the cheapest threshold</button><p class="note">These scores are synthetic and only shaped like an imbalanced classifier; they are not my real model\'s output. The point: the default 0.5 is rarely the cheapest cut-off, and the best one moves with the cost ratio. In the real project I tune this on cost, not accuracy.</p></div>';
   var q=function(s){return el.querySelector(s)},svg=q('svg');
   function cost(p,ratio){return (D.nF-D.cF[p])*ratio+D.cL[p]}
   function best(ratio){var b=50,bc=1e18;for(var p=1;p<=99;p++){var c=cost(p,ratio);if(c<bc){bc=c;b=p}}return [b,bc]}
@@ -577,7 +584,7 @@ function demoFraud(el){
 
 /* ---------- demo: queue ---------- */
 function demoQueue(el){
-  el.innerHTML='<div class="demo"><div class="cap"><span><b>LIVE</b> · leases, fencing tokens, no lost jobs</span><span>simulation of the mechanism in task-pipeline</span></div><div class="sim"><div class="col"><h6>QUEUE</h6><div class="q"></div></div><div class="col"><h6>WORKERS</h6><div class="w"></div></div><div class="col"><h6>DONE</h6><div class="cnt">0</div><div style="margin-top:8px;color:var(--mute)">lost: <b style="color:var(--good)">0</b></div></div></div><div class="logbox"></div><button class="mini danger kill">kill -9 a worker</button><p class="note">A killed worker stops heartbeating. Its lease runs out, the job returns to the queue, and the next claim gets a higher fencing token, so a zombie worker\'s late write would be rejected. The real service uses Redis + Lua; this is an illustration, and I killed real workers by hand to test it.</p></div>';
+  el.innerHTML='<div class="demo"><div class="cap"><span><b>SIMULATION</b> · leases, fencing tokens, no lost jobs</span><span>simulation of the mechanism in task-pipeline</span></div><div class="sim"><div class="col"><h6>QUEUE</h6><div class="q"></div></div><div class="col"><h6>WORKERS</h6><div class="w"></div></div><div class="col"><h6>DONE</h6><div class="cnt">0</div><div style="margin-top:8px;color:var(--mute)">lost: <b style="color:var(--good)">0</b></div></div></div><div class="logbox"></div><button class="mini danger kill">kill -9 a worker</button><p class="note">A killed worker stops heartbeating. Its lease runs out, the job returns to the queue, and the next claim gets a higher fencing token, so a zombie worker\'s late write would be rejected. The real service uses Redis + Lua; this is an illustration, and I killed real workers by hand to test it.</p></div>';
   var q=function(s){return el.querySelector(s)},jid=0,tok={},qu=[],done=0,logs=[],tn=0,LEASE=4,Wk=[{n:'A',alive:1,job:null,prog:0,lease:0},{n:'B',alive:1,job:null,prog:0,lease:0}];
   function say(m,b){logs.unshift([m,b]);logs=logs.slice(0,6)}
   function render(){
